@@ -8,7 +8,6 @@ import {
   ShoppingCart,
   User,
   LayoutDashboard,
-  LogOut,
   ChevronDown,
 } from "lucide-react";
 import { useState, useRef, useEffect, Suspense } from "react";
@@ -20,6 +19,7 @@ import { getCart, updateCartItem, removeCartItem } from "@/lib/api";
 import type { CartLine } from "@catalog/shared";
 
 import Cart from "../products/Cart";
+import LogoutButton from "../ui/LogoutButton";
 
 export default function Navbar() {
   const router = useRouter();
@@ -135,11 +135,6 @@ export default function Navbar() {
   const handleCheckout = () => {
     closeCart();
     router.push("/checkout");
-  };
-
-  const handleSignOut = () => {
-    setIsMenuOpen(false);
-    signOut({ callbackUrl: "/login" });
   };
 
   return (
@@ -261,14 +256,7 @@ export default function Navbar() {
                     )}
 
                     <div className="my-1 border-t border-gray-100" />
-
-                    <button
-                      onClick={handleSignOut}
-                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50 transition-colors"
-                    >
-                      <LogOut className="h-4 w-4" />
-                      Sign Out
-                    </button>
+                    <LogoutButton />
                   </div>
                 )}
               </div>

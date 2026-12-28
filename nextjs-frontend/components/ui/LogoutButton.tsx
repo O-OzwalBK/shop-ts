@@ -1,5 +1,6 @@
 "use client";
 
+import { LogOut } from "lucide-react";
 import { signOut } from "next-auth/react";
 
 export default function LogoutButton({ className }: { className?: string }) {
@@ -10,8 +11,9 @@ export default function LogoutButton({ className }: { className?: string }) {
   return (
     <button
       onClick={handleLogout}
-      className={`px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-lg hover:bg-red-700 transition-colors ${className}`}
+      className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50 transition-colors ${className}`}
     >
+      <LogOut className="h-4 w-4" />
       Sign Out
     </button>
   );
