@@ -30,7 +30,6 @@ import {
   createProduct,
   updateProduct,
   deleteProduct,
-  getUploadSignature,
 } from "@/lib/api";
 
 import SearchBar from "@/components/products/SearchBar";
@@ -56,13 +55,13 @@ function ProductDashboardContent() {
   const [pagination, setPagination] = useState<Pagination | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [isUploading, setIsUploading] = useState(false);
 
   // Form & Drawer State
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [formData, setFormData] =
     useState<CreateProductInput>(INITIAL_FORM_STATE);
+  const [imageFile, setImageFile] = useState<File | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [deletingId, setDeletingId] = useState<number | null>(null);
 
@@ -133,24 +132,11 @@ function ProductDashboardContent() {
         return;
       }
 
-      setIsUploading(true);
-      try {
-        const imageUrl = await uploadProductImage(
-          session?.backendToken ?? "",
-          image,
-        );
-        setFormData((prev) => ({ ...prev, imageUrl }));
-      } catch (error) {
-        alert("Image upload failed.");
-      } finally {
-        setIsUploading(false);
-      }
-
-      // const reader = new FileReader();
-      // reader.onloadend = () => {
-      //   setFormData((prev) => ({ ...prev, imageUrl: reader.result as string }));
-      // };
-      // reader.readAsDataURL(image);
+      setImageFile(image);
+      setFormData((prev) => ({
+        ...prev,
+        imageUrl: URL.createObjectURL(image),
+      }));
     }
   };
 
@@ -163,10 +149,19 @@ function ProductDashboardContent() {
       return;
     }
 
+    let { imageUrl } = formData;
+
     setIsSubmitting(true);
     try {
+      if (imageFile) {
+        imageUrl = await uploadProductImage(token, imageFile);
+        setFormData((prev) => ({ ...prev, imageUrl }));
+        setImageFile(null);
+      }
+      
       const payload = {
         ...formData,
+        imageUrl,
         stock: Number(formData.stock),
         price: Number(formData.price),
       };
@@ -570,7 +565,7 @@ function ProductDashboardContent() {
           <div className="p-6 border-t border-gray-100 bg-white">
             <button
               type="submit"
-              disabled={isSubmitting || isUploading}
+              disabled={isSubmitting}
               className="w-full bg-gray-900 hover:bg-gray-800 text-white py-2.5 rounded-lg font-medium transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
             >
               {isSubmitting ? (
