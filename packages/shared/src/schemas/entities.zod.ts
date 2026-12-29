@@ -51,6 +51,14 @@ export const authUserSchema = z.object({
   role: z.enum(["user", "merchant"]),
 });
 
+export const uploadSignatureSchema = z.object({
+  cloudName: z.string(),
+  apiKey: z.string(),
+  signature: z.string(),
+  paramsToSign: z.record(z.string(), z.string()),
+});
+
+export type UploadSignature = z.infer<typeof uploadSignatureSchema>;
 export type AuthUser = z.infer<typeof authUserSchema>;
 export type CartLine = z.infer<typeof cartLineSchema>;
 export type CartResponse = z.infer<typeof cartResponseSchema>;

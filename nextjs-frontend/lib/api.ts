@@ -9,6 +9,7 @@ import type {
   RegisterInput,
   UpdateCartItemInput,
   UpdateProductInput,
+  UploadSignature,
 } from "./types";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
@@ -84,12 +85,10 @@ export const createProduct = (token: string, input: CreateProductInput) =>
   });
 
 export const getUploadSignature = (token: string) =>
-  apiFetch<{
-    cloudName: string;
-    apiKey: string;
-    signature: string;
-    params: Record<string, string>;
-  }>("/api/uploads/signature", { method: "POST", token });
+  apiFetch<UploadSignature>("/api/uploads/signature", {
+    method: "POST",
+    token,
+  });
 
 export const updateProduct = (
   token: string,

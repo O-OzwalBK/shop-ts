@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import "dotenv/config";
-import { keyof } from "zod";
+import type { UploadSignature } from "@catalog/shared"
 
-export function createUploadSignature() {
+export function createUploadSignature(): UploadSignature {
   const {
     CLOUDINARY_CLOUD_NAME: cloudName,
     CLOUDINARY_API_KEY: apiKey,
@@ -13,8 +13,9 @@ export function createUploadSignature() {
     throw new Error("Cloudinary env vars missing");
 
   const paramsToSign = {
-    folder: "products",
+    asset_folder: "products",
     timestamp: String(Math.floor(Date.now() / 1000)),
+    transformation: "c_limit,w_1600,h_1600,q_auto:good",
   };
 
   let nameValuePairs: string[] = [];
