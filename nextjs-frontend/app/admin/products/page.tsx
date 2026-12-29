@@ -158,7 +158,7 @@ function ProductDashboardContent() {
         setFormData((prev) => ({ ...prev, imageUrl }));
         setImageFile(null);
       }
-      
+
       const payload = {
         ...formData,
         imageUrl,
@@ -513,7 +513,10 @@ function ProductDashboardContent() {
                 required
                 value={formData.shortDescription}
                 onChange={(e) =>
-                  setFormData({ ...formData, shortDescription: e.target.value })
+                  setFormData((prev) => ({
+                    ...prev,
+                    shortDescription: e.target.value,
+                  }))
                 }
                 placeholder="Short product description..."
                 rows={3}
