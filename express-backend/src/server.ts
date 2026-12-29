@@ -1,10 +1,11 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
-import otpRoutes from "./routes/otp.routes";
 import authRoutes from "./routes/auth.routes";
-import productsRoutes from "./routes/products.routes";
 import cartRoutes from "./routes/cart.routes";
+import otpRoutes from "./routes/otp.routes";
+import productsRoutes from "./routes/products.routes";
+import uploadRoutes from "./routes/upload.routes";
 import { errorHandler } from "./middleware/errorHandler";
 
 const app = express();
@@ -42,6 +43,7 @@ app.use("/api/otp", otpRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/products", productsRoutes);
 app.use("/api/cart", cartRoutes);
+app.use("/api/uploads", uploadRoutes);
 
 // 404 for any route that didn't match above
 app.use((_req, res) => {

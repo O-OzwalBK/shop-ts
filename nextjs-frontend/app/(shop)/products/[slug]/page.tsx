@@ -44,13 +44,12 @@ export default async function ProductDetailPage({ params }: PageProps) {
           fill
           preload
           // sizes="(min-width: 640px) 512px, 100vw"
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          // sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          sizes="(min-width: 704px) 672px, calc(100vw - 32px)"
           className="object-cover"
         />
       </div>
 
-      {/* The mock shows 3 gallery thumbnails — your schema stores one imageUrl per product,
-          so this repeats it 3x as a placeholder. A real gallery needs a productImages table. */}
       <div className="mt-3 flex gap-2">
         {[0, 1, 2].map((index) => (
           <button

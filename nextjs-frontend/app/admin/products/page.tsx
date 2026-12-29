@@ -30,10 +30,12 @@ import {
   createProduct,
   updateProduct,
   deleteProduct,
+  getUploadSignature,
 } from "@/lib/api";
 
 import SearchBar from "@/components/products/SearchBar";
 import { FiltersPopoverTrigger } from "@/components/layout/FiltersPopoverTrigger";
+import { uploadProductImage } from "@/lib/upload";
 
 const INITIAL_FORM_STATE: CreateProductInput = {
   name: "",
@@ -54,6 +56,7 @@ function ProductDashboardContent() {
   const [pagination, setPagination] = useState<Pagination | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [isUploading, setIsUploading] = useState(false);
 
   // Form & Drawer State
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -120,18 +123,34 @@ function ProductDashboardContent() {
     }
   };
 
-  const handleImageFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      if (file.size > 5 * 1024 * 1024) {
+  const handleImageFileChange = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+  ) => {
+    const image = e.target.files?.[0];
+    if (image) {
+      if (image.size > 5 * 1024 * 1024) {
         alert("Image size should be less than 5MB");
         return;
       }
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setFormData((prev) => ({ ...prev, imageUrl: reader.result as string }));
-      };
-      reader.readAsDataURL(file);
+
+      setIsUploading(true);
+      try {
+        const imageUrl = await uploadProductImage(
+          session?.backendToken ?? "",
+          image,
+        );
+        setFormData((prev) => ({ ...prev, imageUrl }));
+      } catch (error) {
+        alert("Image upload failed.");
+      } finally {
+        setIsUploading(false);
+      }
+
+      // const reader = new FileReader();
+      // reader.onloadend = () => {
+      //   setFormData((prev) => ({ ...prev, imageUrl: reader.result as string }));
+      // };
+      // reader.readAsDataURL(image);
     }
   };
 
@@ -551,7 +570,7 @@ function ProductDashboardContent() {
           <div className="p-6 border-t border-gray-100 bg-white">
             <button
               type="submit"
-              disabled={isSubmitting}
+              disabled={isSubmitting || isUploading}
               className="w-full bg-gray-900 hover:bg-gray-800 text-white py-2.5 rounded-lg font-medium transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
             >
               {isSubmitting ? (

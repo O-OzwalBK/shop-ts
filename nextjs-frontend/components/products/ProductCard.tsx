@@ -28,7 +28,8 @@ export function ProductCard({
             fill
             preload={preload}
             className="object-cover"
-            sizes="(min-width: 1024px) 25vw, 50vw"
+            // sizes="(min-width: 1024px) 25vw, 50vw"
+            sizes="(min-width: 1152px) 244px, (min-width: 1024px) calc(25vw - 44px), calc(50vw - 48px)"
           />
         </div>
       </Link>

@@ -83,6 +83,14 @@ export const createProduct = (token: string, input: CreateProductInput) =>
     body: JSON.stringify(input),
   });
 
+export const getUploadSignature = (token: string) =>
+  apiFetch<{
+    cloudName: string;
+    apiKey: string;
+    signature: string;
+    params: Record<string, string>;
+  }>("/api/uploads/signature", { method: "POST", token });
+
 export const updateProduct = (
   token: string,
   productId: number,
