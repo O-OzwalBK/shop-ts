@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import "dotenv/config";
-import type { UploadSignature } from "@catalog/shared"
+import type { UploadSignature } from "@catalog/shared";
 
 export function createUploadSignature(): UploadSignature {
   const {
@@ -28,7 +28,6 @@ export function createUploadSignature(): UploadSignature {
   const signature = createHash("sha1")
     .update(stringToSign + apiSecret)
     .digest("hex");
-  console.log(signature);
 
   return { cloudName, apiKey, signature, paramsToSign };
 }
@@ -41,7 +40,7 @@ export async function uploadToCloudinary(image: string) {
   const form = new FormData();
   for (const [key, value] of Object.entries({
     ...paramsToSign,
-    image,
+    file: image,
     api_key: apiKey,
     signature,
   })) {
