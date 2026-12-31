@@ -16,6 +16,7 @@ import {
   updateProduct,
   deleteProduct,
 } from "../controllers/products.controller";
+import { requireRole } from "../middleware/role";
 
 const router = Router();
 
@@ -34,6 +35,7 @@ router.get(
 router.post(
   "/",
   requireAuth,
+  requireRole("merchant"),
   validate(createProductSchema),
   asyncHandler(createProduct),
 );
@@ -41,6 +43,7 @@ router.post(
 router.patch(
   "/:productId",
   requireAuth,
+  requireRole("merchant"),
   validate(productIdParamSchema, "params"),
   validate(updateProductSchema),
   asyncHandler(updateProduct),
@@ -49,6 +52,7 @@ router.patch(
 router.delete(
   "/:productId",
   requireAuth,
+  requireRole("merchant"),
   validate(productIdParamSchema, "params"),
   asyncHandler(deleteProduct),
 );
