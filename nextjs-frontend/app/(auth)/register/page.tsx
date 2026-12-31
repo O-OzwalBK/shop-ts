@@ -100,7 +100,10 @@ export default function RegisterPage() {
     } catch (error) {
       setStatus({
         loading: false,
-        error: error instanceof Error ? error.message : "Something went wrong when registering.",
+        error:
+          error instanceof Error
+            ? error.message
+            : "Something went wrong when registering.",
       });
       return;
     }
@@ -125,7 +128,7 @@ export default function RegisterPage() {
           Create your account
         </h1>
         <p className="mt-1 text-sm text-gray-500">
-          Join ShopCo and start shopping
+          Join ShopTs and start shopping
         </p>
       </div>
 

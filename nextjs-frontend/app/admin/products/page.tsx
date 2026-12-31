@@ -97,7 +97,7 @@ function ProductDashboardContent() {
       <aside className="w-64 bg-[#1a1a1a] text-zinc-300 flex flex-col">
         <div className="p-6 flex items-center gap-3 text-white font-semibold text-lg">
           <Store className="w-6 h-6" />
-          <span>ShopCo Admin</span>
+          <span>ShopTs Admin</span>
         </div>
 
         <nav className="flex-1 px-4 space-y-1">

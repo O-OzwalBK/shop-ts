@@ -3,7 +3,7 @@ import "./globals.css";
 import { Providers } from "./providers";
 
 export const metadata: Metadata = {
-  title: "ShopCo",
+  title: "ShopTs",
   description: "Browse, search, and shop the catalog.",
 };
 

@@ -22,11 +22,11 @@ const transporter = nodemailer.createTransport({
 
 const PURPOSE_COPY: Record<OtpPurpose, { subject: string; heading: string }> = {
   password_reset: {
-    subject: "Reset your ShopCo password",
+    subject: "Reset your ShopTs password",
     heading: "Reset your password",
   },
   login_2fa: {
-    subject: "Your ShopCo sign-in code",
+    subject: "Your ShopTs sign-in code",
     heading: "Sign-in verification code",
   },
   email_change: {
@@ -34,7 +34,7 @@ const PURPOSE_COPY: Record<OtpPurpose, { subject: string; heading: string }> = {
     heading: "Confirm your new email address",
   },
   email_verification: {
-    subject: "Verify your email for ShopCo",
+    subject: "Verify your email for ShopTs",
     heading: "Verify your email address",
   },
 };

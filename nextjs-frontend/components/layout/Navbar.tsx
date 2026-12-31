@@ -151,7 +151,7 @@ export default function Navbar() {
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gray-900 text-xs text-white">
                 S
               </span>
-              ShopCo
+              ShopTs
             </Link>
           </div>
 
