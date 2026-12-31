@@ -94,6 +94,8 @@ export default function Cart({
                   {/* Product Image */}
                   <div className="w-20 h-20 shrink-0 bg-gray-100 rounded-xl overflow-hidden border border-gray-100">
                     <Image
+                      width={80}
+                      height={80}
                       src={item.product.imageUrl}
                       alt={item.product.name}
                       className="w-full h-full object-cover"
